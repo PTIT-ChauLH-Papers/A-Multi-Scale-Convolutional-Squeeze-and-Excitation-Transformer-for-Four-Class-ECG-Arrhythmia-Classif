@@ -70,9 +70,17 @@ def main():
     ap.add_argument("--n_boot", type=int, default=10000)
     args = ap.parse_args()
     d = Path(args.dir)
+    if not d.is_dir():
+        raise SystemExit(f"Không thấy thư mục '{d.resolve()}'. "
+                         f"Hãy chạy run_experiments.py trước, hoặc chỉ đúng --dir (results/seeds hoặc results/cv).")
 
     files = sorted(f for f in d.glob("*.csv")
                    if not f.stem.endswith("_history") and not f.stem.startswith(("runs", "summary")))
+    if not files:
+        found = sorted(p.name for p in d.iterdir())
+        raise SystemExit(f"Không có file kết quả (<variant>_seedN.csv hoặc <variant>_foldN.csv) trong "
+                         f"'{d.resolve()}'.\nNội dung thư mục: {found or '(trống)'}\n"
+                         f"Có thể run_experiments.py chưa chạy xong lần nào, hoặc --dir sai.")
     rows, preds = [], {}
     for f in files:
         variant, tag = f.stem.rsplit("_", 1)
