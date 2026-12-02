@@ -3,9 +3,6 @@ from MultiScaleCNN import MultiScaleCNN
 from ResidualN import ResidualBasicBlock
 from torch.nn import functional as F
 
-# from ECA import EcaLayer
-# from CBAM1D import CBAM1D
-
 class Main(nn.Module):
     def __init__(self, kernel_sizes, upcoming_kernel_size, out_channels, num_se_res_blocks, reduction, n_heads, attention_num_layers, dropout_rate):
         super(Main, self).__init__()
